@@ -1,0 +1,23 @@
+manifestVersion: 1
+id: financas-sync
+category: finance
+name: Finanças
+icon: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDggMTA4Ij48cmVjdCB3aWR0aD0iMTA4IiBoZWlnaHQ9IjEwOCIgZmlsbD0iIzIxOGY2MCIvPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0zNCA1OGgxMHYxNkgzNHpNNDkgNDZoMTB2MjhINDl6TTY0IDM0aDEwdjQwSDY0eiIvPjwvc3ZnPg=="
+version: "1.0.0"
+tagline: Sincroniza o app Finanças do celular
+description: >-
+  Guarda uma cópia dos dados do app Finanças na sua rede e sincroniza os seus celulares.
+  Faz uma cópia de segurança nos dias em que há mudanças e mantém as últimas 30.
+releaseNotes: Primeira versão.
+developer: Uso pessoal
+website: https://github.com/durvx97-lab/financas-umbrel
+dependencies: []
+repo: ""
+support: https://github.com/durvx97-lab/financas-umbrel
+port: 8371
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: Uso pessoal
+submission: https://github.com/durvx97-lab/financas-umbrel

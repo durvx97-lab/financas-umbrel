@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finanças</title>
+<style>
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#fafafa;color:#333}
+header{background:#218f60;color:#fff;padding:20px;font-size:22px;font-weight:600}
+main{max-width:520px;margin:auto;padding:20px}
+section{background:#fff;border-radius:12px;box-shadow:0 1px 4px #0002;padding:20px;margin-bottom:16px}
+h2{margin:0 0 8px;font-size:18px}
+code{display:block;font:600 22px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;user-select:all}
+a,button{display:inline-block;margin-top:12px;padding:12px 18px;border:0;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+a{background:#1a73e8;color:#fff}button{background:#eee;color:#b3261e}
+p{margin:8px 0}
+@media(prefers-color-scheme:dark){body{background:#121212;color:#ddd}section{background:#1e1e1e}button{background:#333;color:#ff8a80}}
+</style>
+<header>Finanças</header>
+<main>
+<section>
+<h2>Conectar o celular</h2>
+<p>No app: menu › Perfil e ajustes › Sincronização.</p>
+<p>Servidor</p><code id="servidor"></code>
+<p>Código</p><code id="codigo"></code>
+<p>Se estiver vendo esta página no próprio celular:</p>
+<a id="abrir">Abrir no app</a>
+</section>
+<section>
+<h2>Situação</h2>
+<p id="situacao">Carregando…</p>
+<p>Quem tem o código lê e altera seus dados. Se perder o celular, troque o código.</p>
+<button id="trocar">Trocar o código</button>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+async function load(){
+ const r=await fetch('estado');if(!r.ok)throw Error()
+ const s=await r.json(),server=location.hostname+':'+s.porta
+ $('servidor').textContent=server
+ $('codigo').textContent=s.codigo.match(/.{4}/g).join('-')
+ $('abrir').href='financas://conectar?servidor='+encodeURIComponent(server)+'&codigo='+s.codigo
+ $('situacao').textContent=s.registros+' registros guardados. '+(s.ultima?'Última alteração recebida em '+new Date(s.ultima).toLocaleString('pt-BR')+'.':'Nenhum celular sincronizou ainda.')
+}
+const show=()=>load().catch(()=>{$('situacao').textContent='Não foi possível carregar. Atualize a página.'})
+$('trocar').onclick=async()=>{
+ if(!confirm('Os celulares conectados param de sincronizar até receberem o código novo. Trocar?'))return
+ const r=await fetch('novo-codigo',{method:'POST',headers:{'X-Financas':'1'}})
+ if(!r.ok)alert('Não foi possível trocar o código.')
+ show()
+}
+show()
+</script>
+</html>
